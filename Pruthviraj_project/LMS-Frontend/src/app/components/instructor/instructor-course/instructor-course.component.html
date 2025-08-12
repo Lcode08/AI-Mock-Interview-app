@@ -1,0 +1,165 @@
+<div class="row">
+    <div class="col-xxl col-lg-4 col-md-6">
+        <div class="card bg-success">
+            <div class="card-body">
+                <h6 class="fw-medium mb-1 text-white">Active Courses</h6>
+                <h4 class="fw-bold text-white">{{ activeCoursesCount }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl col-lg-4 col-md-6">
+        <div class="card bg-warning">
+            <div class="card-body">
+                <h6 class="fw-medium mb-1 text-white">Pending Courses</h6>
+                <h4 class="fw-bold text-white">{{ pendingCoursesCount }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl col-lg-4 col-md-6">
+        <div class="card bg-info">
+            <div class="card-body">
+                <h6 class="fw-medium mb-1 text-white">Draft Courses</h6>
+                <h4 class="fw-bold text-white">{{ draftCoursesCount }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl col-lg-4 col-md-6">
+        <div class="card bg-skyblue">
+            <div class="card-body">
+                <h6 class="fw-medium mb-1 text-white">Free Courses</h6>
+                <h4 class="fw-bold text-white">{{ freeCoursesCount }}</h4>
+            </div>
+        </div>
+    </div>
+    <div class="col-xxl col-lg-4 col-md-6">
+        <div class="card bg-purple">
+            <div class="card-body">
+                <h6 class="fw-medium mb-1 text-white">Paid Courses</h6>
+                <h4 class="fw-bold text-white">{{ paidCoursesCount }}</h4>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="page-title d-flex align-items-center justify-content-between mb-4">
+    <h5 class="fw-bold">Courses</h5>
+    <div class="d-flex align-items-center list-icons">
+        <a [routerLink]="routes.instructorCourse" class="me-2"><i class="isax isax-task"></i></a>
+        <a [routerLink]="routes.instructorCourseGrid" class="active"><i class="isax isax-element-3"></i></a>
+    </div>
+</div>
+
+<div class="tab-list course-tab mb-4">
+    <ul class="nav mb-2" role="tablist">
+        <li class="nav-item" role="presentation" *ngFor="let tab of tabs">
+            <a href="javascript:void(0);" class="nav-link" [class.active]="tab.active" 
+               (click)="filterCourses(tab.status)">
+                {{ tab.label }} ({{ getStatusCount(tab.status) }})
+            </a>
+        </li>
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-xl-4 col-md-6 mb-4" *ngFor="let item of pagedItems">
+        <div class="course-item course-item-three h-100">
+            <div class="course-image">
+                <a [routerLink]="routes.courseDetails">
+                    <img [src]="item.media.thumbnailUrl || 'assets/img/course/default-thumbnail.jpg'" 
+                         [alt]="item.courseName">
+                </a>
+                <span class="price-top" [ngClass]="{'text-success': item.price === 0}">
+                    {{ item.price === 0 ? 'Free' : ('$' + item.price) }}
+                    <del *ngIf="item.price > 0" class="fs-14 ms-2">${{ item.price * 2 }}</del>
+                </span>
+            </div>
+            <div class="p-3">
+                <h6 class="mb-3 fw-bold text-truncate line-clamb-2">
+                    <a [routerLink]="routes.courseDetails" class="text-dark">{{ item.courseName }}</a>
+                </h6>
+                <div class="d-flex justify-content-between text-muted fs-14 mb-3">
+                    <span>
+                        <i class="isax isax-video-circle me-1"></i>
+                        {{ item.lessons }}+ Lessons
+                    </span>
+                    <span>
+                        <i class="isax isax-clock me-1"></i>
+                        {{ item.duration }}
+                    </span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="badge" [ngClass]="{
+                        'bg-success': item.status === 'published',
+                        'bg-warning': item.status === 'pending',
+                        'bg-info': item.status === 'draft'
+                    }">
+                        {{ item.status | titlecase }}
+                    </span>
+                    <div>
+                        <a href="javascript:void(0);" class="text-muted me-3" 
+                           (click)="deleteCourse(item)">
+                            <i class="isax isax-trash"></i>
+                        </a>
+                        <a href="javascript:void(0);" class="text-muted" 
+                           (click)="editCourse(item)">
+                            <i class="isax isax-edit-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+<div class="row align-items-center mt-4">
+    <div class="col-md-4">
+        <p class="pagination-text mb-0">
+            Showing {{ (currentPage - 1) * pageSize + 1 }} - 
+            {{ (currentPage * pageSize) > totalItems ? totalItems : (currentPage * pageSize) }} 
+            of {{ totalItems }} courses
+        </p>
+    </div>
+    <div class="col-md-8">
+        <ul class="pagination justify-content-end mb-0">
+            <li class="page-item" [class.disabled]="currentPage === 1">
+                <a class="page-link" (click)="setPage(currentPage - 1)">
+                    <i class="fas fa-angle-left"></i>
+                </a>
+            </li>
+            <li class="page-item" *ngFor="let page of pages" [class.active]="page === currentPage">
+                <a class="page-link" (click)="setPage(page)">{{ page }}</a>
+            </li>
+            <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <a class="page-link" (click)="setPage(currentPage + 1)">
+                    <i class="fas fa-angle-right"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+
+
+<!-- Delete Modal -->
+<div class="modal fade" id="delete_modal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center custom-modal-body">
+                <span class="avatar avatar-lg bg-danger-transparent rounded-circle mb-2">
+                    <i class="isax isax-trash fs-24 text-danger"></i>
+                </span>
+                <div>
+                    <h4 class="mb-2">Delete Course</h4>
+                    <p class="mb-3">Are you sure you want to delete course?</p>
+                    <div class="d-flex align-items-center justify-content-center">
+                        <a href="javascript:void(0);" class="btn bg-gray-100 rounded-pill me-2"
+                            data-bs-dismiss="modal">Cancel</a>
+                        <a href="javascript:void(0);" class="btn btn-secondary rounded-pill"
+                            data-bs-dismiss="modal">Yes, Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Delete Modal -->

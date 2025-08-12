@@ -1,0 +1,201 @@
+
+<!-- Header -->
+ <div [ngClass]="{'home-six':base==='index-six'}">
+
+   <header
+     class=""
+     [ngClass]="{
+         'header-one':base==='index',
+         'header-two':base==='Home'|| base==='courses',
+         'header-three':base==='index-three' || base==='index-six',
+         'position-fixed':base==='index-three',
+         'header-four':base==='index-four',
+         'header-two header-five position-fixed':base==='index-five',
+         'fixed': isFixed,
+     }"
+     > 
+     <div class="container">
+       <div class="header-nav">
+         <div class="navbar-header">
+           <a id="mobile_btn" href="javascript:void(0);"  (click)="toggleSidebar()">
+             <span class="bar-icon">
+               <i class="isax isax-menu"></i>
+             </span>
+           </a>
+           <div class="navbar-logo">
+             <a *ngIf="base==='Home' || base==='index-three' || base==='index-four' || base==='index-five' || base==='index-six' || base==='courses' || base==='pages' || base==='blog'" class="logo-white header-logo" [routerLink]="routes.home2">
+               <img src="assets/img/logo/newlogo.png" class="img-fluid" [style.width.px]="200" alt="Logo">
+             </a>
+             <a *ngIf="base==='index'" class="logo-white header-logo" [routerLink]="routes.home2">
+               <img src="assets/img/logo/newlogo.png" class="logo"[style.width.px]="200" alt="Logo">
+             </a>
+             <a  class="logo-dark header-logo" [routerLink]="routes.home2">
+               <img src="assets/img/logo/newlogo.png" class="logo" [style.width.px]="200" alt="Logo">
+             </a>
+           </div>
+         </div>
+         <div class="main-menu-wrapper" [ngClass]="{ 'active': isHovered }">								
+           <div class="menu-header">
+             <a [routerLink]="routes.home2" class="menu-logo">
+               <img src="assets/img/logo/newlogo.png" class="img-fluid" alt="Logo">
+             </a>
+             <a id="menu_close" class="menu-close" href="javascript:void(0);" (click)="hideSidebar()">
+               <i class="fas fa-times"></i>
+             </a>
+           </div>
+           <ul class="main-nav" [ngClass]="{ 'active': isHovered }">
+             <ng-container *ngFor="let mainMenus of sidebar, let i = index">
+               @if(mainMenus.separateRoute === false && mainMenus.tittle === 'Home'){
+               <li class="has-submenu megamenu"  [class.active]="base===mainMenus.base || base===mainMenus.base2 || base===mainMenus.base3 || base===mainMenus.base4 || base===mainMenus.base5 || base===mainMenus.base6" (mouseenter)="isHovered = true"  (mouseleave)="isHovered = false">
+                 <a href="javascript:void(0);" [ngClass]="{'submenu':isDropdownOpen}" (click)="openSubMenu()">{{mainMenus.tittle}} <i class="fas fa-chevron-down"></i></a>
+                 <ul class="submenu mega-submenu" [ngStyle]="{ display: isDropdownOpen ? 'block' : '' }">
+                   <li>
+                     <div class="megamenu-wrapper">
+                       <div class="row">
+                         @for (menu of mainMenus.menu;track menu){
+                           <div class="col-lg-2">
+                             <div class="single-demo" [class.active]="base===menu.base">
+                               <div class="demo-img">
+                                 <a [routerLink]="menu.route" class="inner-demo-img"><img src="assets/img/home/{{menu.img}}" class="img-fluid " alt="img"></a>
+                               </div>
+                               <div class="demo-info">
+                                 <a [routerLink]="menu.route" class="inner-demo-img">{{menu.menuValue}}</a>
+                               </div>
+                             </div>
+                           </div>
+                         }
+                         
+                       </div>
+                     </div>
+                   </li>
+                 </ul>
+               </li>
+               }
+               @if (mainMenus.separateRoute === true) {
+                <li [class.active]="base ===mainMenus.base">
+                  <a [routerLink]="mainMenus.route">{{ mainMenus.tittle }}</a> <!-- Removed chevron -->
+                </li>
+              }
+               @if (mainMenus.separateRoute === false && mainMenus.tittle!=='Home') {
+                 <li class="has-submenu" [class.active]="base === mainMenus.base || base=== mainMenus.base2">
+                   <a href="javascript:void(0);" [ngClass]="{'submenu':openDropdownIndex === i}" (click)="toggleSubMenu(i)">{{ mainMenus.tittle }} <i class="fas fa-chevron-down"></i></a>
+                   <ul class="submenu" [ngStyle]="{ display: openDropdownIndex === i ? 'block' : '' }">
+                     @for (menu of mainMenus.menu; track menu) {
+                         @if (menu.hasSubRoute === false) {
+                         <li [class.active]="page===menu.page">
+                           <a [routerLink]="menu.route">{{ menu.menuValue }}</a>
+                         </li>
+                         }
+                         @if (menu.hasSubRoute === true) {
+                           <li class="has-submenu" [class.active]="page===menu.base || page===menu.base1 || page===menu.base2 || page===menu.base3 || page===menu.base4
+                           || page===menu.base5 || page===menu.base6 || page===menu.base7">
+                             <a href="javascript:void(0);" [ngClass]="{'submenu':isDropdownOpen1 === i}" (click)="openSubMenu1(i)">{{ menu.menuValue }}</a>
+                             <ul class="submenu" [ngStyle]="{ display: isDropdownOpen1 === i ? 'block' : '' }">
+                               @for (subMenu of menu.subMenus; track subMenu) {
+                                 @if(subMenu.hasSubRoute===false){
+                                   <li [class.active]="page===subMenu.page"><a [routerLink]="subMenu.route">{{ subMenu.menuValue }}</a></li>
+                                 }
+                                 @if(subMenu.hasSubRoute===true){
+                                   <li class="has-submenu" [class.active]="page===subMenu.page || page===subMenu.page1 || page===subMenu.page2">
+                                     <a href="javascript:void(0);">{{ subMenu.menuValue }}</a>
+                                     <ul class="submenu">
+                                       @for (subMenu2 of subMenu.subMenus; track subMenu2){
+                                       <li [class.active]="page===subMenu2.page"><a [routerLink]="subMenu2.route" >{{subMenu2.menuValue}}</a></li>
+                                       }
+                                     </ul>
+                                   </li>
+                                 }
+                               }
+                             </ul>
+                           </li>
+                         }
+                         }
+                   </ul>
+                   </li>
+                 }
+               </ng-container>
+           </ul>
+           <div class="menu-dropdown">
+             <div class="cart-item">
+               <h6>Cart & Wishlist</h6>                                
+               <div class="icon-btn">
+                 <a [routerLink]="routes.cart" class="position-relative">
+                   <i class="isax isax-shopping-cart5"></i>
+                   <span class="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">1</span>
+                 </a>
+               </div>
+             </div>
+             <div class="dropdown mb-2">
+               <a href="javascript:void(0);" class="dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                 Light
+               </a>
+               <ul class="dropdown-menu p-2 mt-2">
+                 <li><a class="dropdown-item rounded" href="javascript:void(0);">Light</a></li>
+                 <li><a class="dropdown-item rounded" href="javascript:void(0);">Dark</a></li>
+               </ul>
+             </div>
+           </div>
+           <div class="menu-login">
+             <a [routerLink]="routes.login" class="btn btn-primary w-100 mb-2"><i class="isax isax-user me-2"></i>Sign In</a>
+             <a [routerLink]="routes.register" class="btn btn-secondary w-100"><i class="isax isax-user-edit me-2"></i>Register</a>
+           </div>
+         </div>
+         <div [hidden]="base ==='index-three'|| base==='index-four'">
+           <div class="header-btn d-flex align-items-center">							
+             <div class="icon-btn me-2">
+               <a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle" [ngClass]="{'activate' : themeColor==='light-mode'}" (click)="sidebarService.changeThemeColor('dark-mode')" >
+                 <i class="isax isax-sun-15"></i>
+               </a>
+               <a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle" [ngClass]="{'activate' : themeColor==='dark-mode'}" (click)="sidebarService.changeThemeColor('light-mode')" >
+                 <i class="isax isax-moon"></i>
+               </a>
+             </div>
+             <div class="icon-btn me-3" [ngClass]="{'custom-last':base==='index-six'}">
+               <a [routerLink]="routes.cart" class="position-relative">
+                 <i class="isax isax-shopping-cart5"></i>
+                 <span class="count-icon bg-success p-1 rounded-pill text-white fs-10 fw-bold">1</span>
+               </a>
+             </div>
+               @if (base==='index'||base==='index-six'){
+   
+                 <a [routerLink]="routes.login" class="btn btn-primary d-inline-flex align-items-center me-2">
+                   Sign In
+                 </a>
+                 <a [routerLink]="routes.register" class="btn btn-secondary me-0">
+                   Register
+                 </a>
+               }
+           @if(base === 'Home' || base==='courses' || base==='pages'|| base==='blog'){
+             <a [routerLink]="routes.login" class="btn btn-light d-inline-flex align-items-center me-2">
+               <i class="isax isax-lock-circle me-2"></i>Sign In
+           </a>
+           <a [routerLink]="routes.register" class="btn btn-secondary me-0">
+               <i class="isax isax-user-edit me-2"></i>Register
+           </a>
+           }
+           </div>
+         </div>
+       
+         <div *ngIf="base==='index-three' || base==='index-four'" class="header-btn d-flex align-items-center">
+           <div class="icon-btn me-2">
+             <a href="javascript:void(0);" id="dark-mode-toggle" class="theme-toggle" [ngClass]="{'activate' : themeColor==='light-mode'}" (click)="sidebarService.changeThemeColor('dark-mode')" >
+               <i class="isax isax-sun-15"></i>
+             </a>
+             <a href="javascript:void(0);" id="light-mode-toggle" class="theme-toggle" [ngClass]="{'activate' : themeColor==='dark-mode'}" (click)="sidebarService.changeThemeColor('light-mode')" >
+               <i class="isax isax-moon"></i>
+             </a>
+           </div>
+           <a [routerLink]="routes.login" class="btn btn-primary d-inline-flex align-items-center me-2">
+             Sign In
+           </a>
+           <a [routerLink]="routes.register" class="btn btn-secondary me-0">
+             Register
+           </a>
+         </div>
+       </div>
+     </div>
+   
+       </header>
+ </div>
+    <!-- /Header -->
+    <div class="sidebar-overlay" [ngClass]="{'opened':isOpened}" (click)="hideSidebar()"></div>

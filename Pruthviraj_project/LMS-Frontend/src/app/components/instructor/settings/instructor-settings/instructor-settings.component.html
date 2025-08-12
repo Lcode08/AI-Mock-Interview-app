@@ -1,0 +1,362 @@
+
+
+        <!-- Loading State -->
+        <div *ngIf="isLoading" class="text-center py-5">
+          <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
+
+        <form *ngIf="!isLoading" [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+        <div class="card">
+            <div class="card-body">									
+            <div class="profile-upload-group">									
+                <div class="d-flex align-items-center">
+                    <div class="avatar flex-shrink-0 avatar-xxxl avatar-rounded border me-3">
+                      <img [src]="previewUrl || 'assets/img/user/user-01.jpg'" 
+                           alt="Profile Picture" 
+                           class="img-fluid"
+                           style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="profile-upload-head">
+                        <h6>Your Avatar</h6>
+                        <p class="fs-14 mb-0">PNG or JPG no bigger than 5MB</p>
+                        <div class="new-employee-field">
+                            <div class="d-flex align-items-center mt-2">
+                                <div class="image-upload position-relative mb-0 me-2">
+                                    <input type="file" 
+                                           (change)="onFileSelected($event)"
+                                           accept="image/jpeg,image/jpg,image/png,image/gif"
+                                           #fileInput>
+                                    <button type="button" 
+                                            class="btn bg-gray-100 btn-sm rounded-pill"
+                                            (click)="fileInput.click()">
+                                      Choose File
+                                    </button>
+                                </div>
+                                <div class="img-upload" *ngIf="selectedFile">
+                                    <button type="button" 
+                                            class="btn btn-primary btn-sm rounded-pill"
+                                            (click)="uploadProfilePicture()">
+                                      Upload
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>											
+            </div>
+                <div>
+                    <div class="edit-profile-info mb-3">
+                        <h5 class="mb-1 fs-18">Personal Details</h5>
+                        <p>Edit your personal information</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       formControlName="firstName"
+                                       placeholder="Enter first name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       formControlName="lastName"
+                                       placeholder="Enter last name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">User Name</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       formControlName="username"
+                                       placeholder="Enter username">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="text" 
+                                       class="form-control" 
+                                       formControlName="phoneNumber"
+                                       placeholder="Enter phone number">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" 
+                                       class="form-control" 
+                                       formControlName="dateOfBirth">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Gender</label>
+                                <select class="form-control" formControlName="gender">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+            
+                        <div class="col-md-12">
+                            <div class="mb-4">
+                                <label class="form-label">Bio</label>
+                                <textarea rows="4" 
+                                          class="form-control" 
+                                          formControlName="bio"
+                                          placeholder="Tell us about yourself..."></textarea>
+                            </div>
+                        </div>
+                        <div class="mt-3 mb-3">
+                            <h5 class="mb-1 fs-18">Educational Details</h5>
+                            <p>Edit your Educational information</p>
+                        </div>
+                        
+                        <!-- Education FormArray -->
+                        <div formArrayName="education">
+                            <div *ngFor="let education of educationArray.controls; let i = index" 
+                                 [formGroupName]="i" 
+                                 class="border rounded p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0">Education {{ i + 1 }}</h6>
+                                    <button type="button" 
+                                            class="btn btn-sm btn-outline-danger"
+                                            (click)="removeEducation(i)">
+                                        <i class="isax isax-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Degree</label>
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   formControlName="degree"
+                                                   placeholder="Enter degree">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">University</label>
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   formControlName="university"
+                                                   placeholder="Enter university">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">From Date</label>
+                                            <input type="date" 
+                                                   class="form-control" 
+                                                   formControlName="fromDate">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">To Date</label>
+                                            <input type="date" 
+                                                   class="form-control" 
+                                                   formControlName="toDate">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Description</label>
+                                            <textarea class="form-control" 
+                                                      rows="2" 
+                                                      formControlName="description"
+                                                      placeholder="Brief description..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" 
+                                class="btn btn-outline-primary mb-4"
+                                (click)="addEducation()">
+                            <i class="isax isax-add me-1"></i> Add Education
+                        </button>
+                        <div class="mt-3 mb-3">
+                            <h5 class="mb-1 fs-18">Experience</h5>
+                            <p>Edit your Experience</p>
+                        </div>
+                        
+                        <!-- Experience FormArray -->
+                        <div formArrayName="experience">
+                            <div *ngFor="let experience of experienceArray.controls; let i = index" 
+                                 [formGroupName]="i" 
+                                 class="border rounded p-3 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="mb-0">Experience {{ i + 1 }}</h6>
+                                    <button type="button" 
+                                            class="btn btn-sm btn-outline-danger"
+                                            (click)="removeExperience(i)">
+                                        <i class="isax isax-trash"></i>
+                                    </button>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Company</label>
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   formControlName="company"
+                                                   placeholder="Enter company name">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Position</label>
+                                            <input type="text" 
+                                                   class="form-control" 
+                                                   formControlName="position"
+                                                   placeholder="Enter position">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">From Date</label>
+                                            <input type="date" 
+                                                   class="form-control" 
+                                                   formControlName="fromDate">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">To Date</label>
+                                            <input type="date" 
+                                                   class="form-control" 
+                                                   formControlName="toDate"
+                                                   [disabled]="experience.get('isCurrentJob')?.value">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" 
+                                                       type="checkbox" 
+                                                       formControlName="isCurrentJob"
+                                                       id="currentJob{{i}}">
+                                                <label class="form-check-label" for="currentJob{{i}}">
+                                                    This is my current job
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="mb-3">
+                                            <label class="form-label">Description</label>
+                                            <textarea class="form-control" 
+                                                      rows="2" 
+                                                      formControlName="description"
+                                                      placeholder="Brief description..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button type="button" 
+                                class="btn btn-outline-primary mb-4"
+                                (click)="addExperience()">
+                            <i class="isax isax-add me-1"></i> Add Experience
+                        </button>
+                        
+                        <div class="col-md-12">
+                            <button class="btn btn-primary rounded-pill" 
+                                    type="submit" 
+                                    [disabled]="isSaving || profileForm.invalid">
+                                <span *ngIf="isSaving" class="spinner-border spinner-border-sm me-2" role="status"></span>
+                                {{ isSaving ? 'Updating...' : 'Update Profile' }}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="card mb-0">
+                <div class="card-body">	
+                    <h5 class="fs-18 mb-3">Delete Account</h5>								
+                    <h6 class="mb-1">Are you sure you want to delete your account?</h6>
+                    <p class="mb-3">Refers to the action of permanently removing a user's account and associated data from a system, service and platform.</p>
+                    <a href="javascript:void(0);" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#delete_account">Delete Account</a>								
+                </div>
+            </div>
+        </form>
+
+
+            		<!-- Delete Modal -->
+			<div class="modal fade" id="delete_account">
+				<div class="modal-dialog modal-dialog-centered modal-lg">
+					<div class="modal-content">
+						<div class="modal-header">
+							<h5>Delete Account</h5>
+							<button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+								<i class="isax isax-close-circle5"></i>
+							</button>
+						</div>
+						<div class="modal-body">
+							<div class="mb-3">
+								<h6 class="mb-1">Why Are You Deleting Your Account?</h6>
+								<p>We're sorry to see you go! To help us improve, please let us know your reason for deleting your account</p>
+							</div>
+							<div>
+								<div class="form-check mb-3">
+									<input class="form-check-input" type="radio" name="reason" id="Radio-sm-1">
+									<label class="fw-medium form-check-label text-gray-9" for="Radio-sm-1">
+										No longer using the service
+									</label>
+									<p>I no longer need this service and won’t be using it in the future.</p>
+								</div>
+								<div class="form-check mb-3">
+									<input class="form-check-input" type="radio" name="reason" id="Radio-sm-2">
+									<label class="fw-medium form-check-label text-gray-9" for="Radio-sm-2">
+										Privacy concerns
+									</label>
+									<p>I am concerned about how my data is handled and want to remove my information.</p>
+								</div>
+								<div class="form-check mb-3">
+									<input class="form-check-input" type="radio" name="reason" id="Radio-sm-3">
+									<label class="fw-medium form-check-label text-gray-9" for="Radio-sm-3">
+										Too many notifications/emails
+									</label>
+									<p>I’m overwhelmed by the volume of notifications or emails and would like to reduce them.</p>
+								</div>
+								<div class="form-check mb-3">
+									<input class="form-check-input" type="radio" name="reason" id="Radio-sm-4">
+									<label class="fw-medium form-check-label text-gray-9" for="Radio-sm-4">
+										Poor user experience
+									</label>
+									<p>I’ve had difficulty using the platform, and it didn’t meet my expectations.</p>
+								</div>
+								<div class="form-check mb-3">
+									<input class="form-check-input" type="radio" name="reason" id="Radio-sm-5">
+									<label class="fw-medium form-check-label text-gray-9" for="Radio-sm-5">
+										Other (Please specify)
+									</label>
+								</div>
+								<div>
+									<textarea rows="3" class="form-control"></textarea>
+								</div>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button class="btn bg-gray-100 rounded-pill me-2" type="button" data-bs-dismiss="modal">Keep My Account</button>
+							<button class="btn btn-secondary rounded-pill" type="button" data-bs-dismiss="modal">Delete Account</button>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- /Delete Modal -->

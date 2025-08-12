@@ -1,0 +1,129 @@
+
+            <div class="page-title d-flex align-items-center justify-content-between">
+              <h5 class="fw-bold">My Profile</h5>
+              <a [routerLink]="routes.instructorSettings" class="edit-profile-icon"><i class="isax isax-edit-2"></i></a>
+            </div>
+
+            <!-- Loading State -->
+            <div *ngIf="isLoading" class="text-center py-5">
+              <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div *ngIf="!isLoading" class="card">
+              <div class="card-body">
+                <h5 class="fs-18 pb-3 border-bottom mb-3">Basic Information</h5>
+                <div class="row">
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>First Name</h6>
+                      <span>{{ getDisplayValue(userProfile.firstName) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>Last Name</h6>
+                      <span>{{ getDisplayValue(userProfile.lastName) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>Registration Date</h6>
+                      <span>{{ getFormattedDate(userProfile.createdAt) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>User Name</h6>
+                      <span>{{ getDisplayValue(userProfile.username) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>Phone Number</h6>
+                      <span>{{ getDisplayValue(userProfile.phoneNumber) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>Email</h6>
+                      <span>{{ getDisplayValue(userProfile.email) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>Gender</h6>
+                      <span>{{ getDisplayValue(userProfile.gender) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>DOB</h6>
+                      <span>{{ getFormattedDate(userProfile.dateOfBirth) }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="mb-3">
+                      <h6>Age</h6>
+                      <span>{{ getAge() }}</span>
+                    </div>
+                  </div>
+                  <div class="col-md-12">
+                    <div>
+                      <h6>Bio</h6>
+                      <span>{{ getDisplayValue(userProfile.bio) }}</span>
+                    </div>
+                  </div>
+                </div>								
+              </div>
+            </div>
+            <div *ngIf="!isLoading" class="card">
+              <div class="card-body">
+                  <h5 class="fs-18 pb-3 border-bottom mb-3">Education</h5>
+                  <div class="education-flow" *ngIf="userProfile.education && userProfile.education.length > 0; else noEducation">
+                    <div *ngFor="let edu of userProfile.education; let last = last" 
+                         class="ps-4 timeline-flow" 
+                         [class.pb-0]="last" 
+                         [class.pb-3]="!last">
+                      <div>
+                        <h6 class="mb-1">{{ edu.degree || 'N/A' }}</h6>
+                        <p>{{ edu.university || 'N/A' }} - 
+                          ({{ getFormattedDate(edu.fromDate) }} - {{ getFormattedDate(edu.toDate) }})</p>
+                        <p *ngIf="edu.description" class="text-muted small">{{ edu.description }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <ng-template #noEducation>
+                    <p class="text-muted">No education information available.</p>
+                  </ng-template>
+              </div>
+            </div>
+
+            <div *ngIf="!isLoading" class="card mb-0">
+              <div class="card-body">
+                  <h5 class="fs-18 pb-3 border-bottom mb-3">Experience</h5>
+                  <div *ngIf="userProfile.experience && userProfile.experience.length > 0; else noExperience">
+                    <div *ngFor="let exp of userProfile.experience; let last = last" 
+                         class="d-flex align-items-center" 
+                         [class.mb-4]="!last" 
+                         [class.mb-0]="last">
+                      <span class="bg-light border avatar avatar-lg text-gray-9 flex-shrink-0 me-3">
+                        <i class="isax isax-briefcase fw-bold"></i>
+                      </span>
+                      <div>
+                        <h6 class="mb-1">{{ exp.position || 'N/A' }}</h6>
+                        <p>{{ exp.company || 'N/A' }} - 
+                          ({{ getFormattedDate(exp.fromDate) }} - 
+                          {{ exp.isCurrentJob ? 'Present' : getFormattedDate(exp.toDate) }})</p>
+                        <p *ngIf="exp.description" class="text-muted small">{{ exp.description }}</p>
+                      </div>
+                    </div>
+                  </div>
+                  <ng-template #noExperience>
+                    <p class="text-muted">No experience information available.</p>
+                  </ng-template>
+              </div>
+            </div>					
+        

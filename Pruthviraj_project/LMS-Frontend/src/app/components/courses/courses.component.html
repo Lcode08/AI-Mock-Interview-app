@@ -1,0 +1,106 @@
+
+<!-- Breadcrumb -->
+<div [hidden]="page==='course-details-2'" class="breadcrumb-bar text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 col-12">
+                <h2 class="breadcrumb-title mb-2">{{page | capitalizeWords}}</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb justify-content-center mb-0">
+                        <li class="breadcrumb-item"><a [routerLink]="routes.home2">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{page | capitalizeWords}}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Breadcrumb -->
+<router-outlet></router-outlet>
+
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="container">
+          <div class="row">
+            <!-- Left Section (Logo & About) -->
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="footer-widget footer-about">
+                <div class="footer-logo">
+                  <img src="assets/img/logo/newlogo.png" class="img-fluid" [style.width.px]="200" alt="Logo" />
+                </div>
+                <div class="footer-about-content">
+                  <p>Learn Complexity offers free online courses in top fields like Web Development, Java, AWS, Data Science, Business Analysis and UI/UX Design. Expert-curated courses with certifications for practical, real-world learning.</p>
+                </div>
+                <div class="social-icon">
+                  <ul style="display: flex; gap: 10px; list-style: none; padding: 0; margin: 0;">
+                    <li><a href="javascript:void(0);" target="_blank"><i class="feather icon-facebook"></i></a></li>
+                    <li><a href="javascript:void(0);" target="_blank"><i class="feather icon-twitter"></i></a></li>
+                    <li><a href="javascript:void(0);" target="_blank"><i class="feather icon-instagram"></i></a></li>
+                    <li><a href="javascript:void(0);" target="_blank"><i class="feather icon-linkedin"></i></a></li>
+                  </ul>
+                </div>
+                
+              </div>
+            </div>
+    
+            <!-- Middle Section (Pages Links) -->
+            <div class="col-lg-4 col-md-6 col-sm-12 d-flex justify-content-center">
+              <div class="footer-widget text-center">
+                <h4 class="footer-title mb-3">Quick Links</h4>
+                <ul class="footer-menu list-unstyled">
+                  <li class="mb-2"><a [routerLink]="routes.home2">Home</a></li>
+                  <li class="mb-2"><a [routerLink]="routes.aboutUs">About Us</a></li>
+                  <li class="mb-2"><a [routerLink]="">Courses</a></li>
+                  <li class="mb-2"><a [routerLink]="routes.blog">Blog</a></li>
+                  <li><a [routerLink]="routes.contactUs">Contact Us</a></li>
+                </ul>
+              </div>
+            </div>
+            
+    
+            <!-- Right Section (Address & Contact) -->
+            <div class="col-lg-4 col-md-6 col-sm-6 col-12">
+              <div class="footer-widget footer-contact footer-contact-two">
+                <h4 class="footer-title">Address</h4>
+                <div class="footer-contact-widget">
+                  <div class="footer-address">
+                    <h6>Location</h6>
+                    <p> 3556 Beech Street, San Francisco,<br> California, CA 94108 </p>
+                  </div>
+                  <h6>Email Address</h6>
+                  <p>
+                    <a href="mailto:hr@learncomplexity.com">hr&#64;learncomplexity.com</a>
+                  </p>
+                  <h6>Phone number</h6>
+                  <p class="mb-0">
+                    <a href="tel:+191234567890">+19 123-456-7890</a> 
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row row-gap-2">
+                <div class="col-md-6">
+                    <div class="text-center text-md-start">
+                        <p class="text-white">Copyright &copy; 2023 Learn Complexity. All rights reserved.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div>
+                        <ul class="d-flex align-items-center justify-content-center justify-content-md-end footer-link">
+                            <li><a [routerLink]="routes.page_term_condition">Terms & Conditions</a></li>
+                            <li><a [routerLink]="routes.page_privacy_policy">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- /Footer -->

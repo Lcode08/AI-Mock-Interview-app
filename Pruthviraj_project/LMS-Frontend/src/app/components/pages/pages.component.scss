@@ -1,0 +1,16 @@
+.footer-bottom {
+    color: white; /* Sets default text color to white */
+  }
+  
+  .footer-bottom a {
+    color: white !important; /* Forces link color to white */
+    text-decoration: none; /* Removes underline */
+  }
+
+    /* For mobile responsiveness */
+    @media (max-width: 767px) {
+        .privacy-policy ul {
+          justify-content: center; /* Center links on mobile */
+          margin-top: 15px;
+        }
+      }

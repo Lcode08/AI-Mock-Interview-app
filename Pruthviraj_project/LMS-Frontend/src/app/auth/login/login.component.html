@@ -1,0 +1,115 @@
+<div class="main-wrapper">
+    <div class="login-content">
+        <div class="row">
+            <!-- Login Banner -->
+            <div class="col-md-6 login-bg d-none d-lg-flex">
+                <div class="login-carousel">
+                  <ngx-slick-carousel [config]="authSlider">
+                    @for (slide of welcomeLogin; track slide) {
+                      <div ngxSlickItem>
+                        <div class="login-carousel-section mb-3">
+                            <div class="login-banner">
+                                <img [src]="slide.img" class="img-fluid" alt="Logo">
+                            </div>
+                            <div class="mentor-course text-center">
+                                <h3 class="mb-2">{{slide.content1}} <br>{{slide.content2}}<span class="text-secondary"></span></h3>
+                                <p>{{slide.paragraph}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                  </ngx-slick-carousel>
+                </div>
+            </div>
+            <!-- /Login Banner -->
+  
+            <div class="col-md-6 login-wrap-bg">
+                <!-- Login -->
+                <div class="login-wrapper">
+                    <div class="loginbox">
+                        <div class="w-100">
+                            <div class="d-flex align-items-center justify-content-start login-header">
+                                <img src="assets/img/logo/newlogo.png" class="img-fluid" [style.width.px]="200" alt="Logo">
+                            </div>
+                            <h1 class="fs-32 fw-bold topic">Sign into Your Account</h1>
+                            
+                            <!-- Alert for errors -->
+                            <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+                                {{ errorMessage }}
+                            </div>
+  
+                            <!-- Alert for success messages -->
+                            <div *ngIf="successMessage" class="alert alert-success" role="alert">
+                                {{ successMessage }}
+                            </div>
+  
+                            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="mb-3 pb-3">
+                                <div class="mb-3 position-relative">
+                                    <label class="form-label form-control-label">Email<span class="text-danger ms-1">*</span></label>
+                                    <div class="position-relative">
+                                        <input type="email" 
+                                            class="form-control form-control-lg" 
+                                            placeholder="Enter your email address"
+                                            formControlName="username"
+                                            [ngClass]="{ 'is-invalid': submitted && f['username'].errors }">
+                                        <span><i class="isax isax-sms input-icon text-gray-7 fs-14"></i></span>
+                                        <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+                                            <div *ngIf="f['username'].errors['required']">Email is required</div>
+                                            <div *ngIf="f['username'].errors['email']">Please enter a valid email address</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-4 position-relative">
+                                    <label class="form-label form-control-label">Password <span class="text-danger ms-1">*</span></label>
+                                    <div class="position-relative" id="passwordInput">
+                                      <input [type]="passwordVisible ? 'text' : 'password'"
+                                          id="password"
+                                          class="form-control pass-input"
+                                          placeholder="Enter your password"
+                                          formControlName="password"
+                                          [ngClass]="{ 'is-invalid': submitted && f['password'].errors }">
+                                        <span tabindex="0" (click)="togglePassword()" (keydown.enter)="togglePassword()" class="isax toggle-passwords fs-14" [ngClass]="passwordVisible ? 'isax-eye' : 'isax-eye-slash'"></span>
+                                        <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                                            <div *ngIf="f['password'].errors['required']">Password is required</div>
+                                            <div *ngIf="f['password'].errors['minlength']">Password must be at least 6 characters</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2 text-end">
+                                        <a [routerLink]="routes.forgot_password" class="link-2">
+                                            Forgot Password?
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-secondary btn-lg" type="submit" [disabled]="isLoading">
+                                        <span *ngIf="isLoading" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                                        Login <i class="isax isax-arrow-right-3 ms-1"></i>
+                                    </button>
+                                </div>
+                            </form>
+  
+                            <div class="d-flex align-items-center justify-content-center or fs-14 mb-3">
+                                Or
+                            </div>
+  
+                           <div class="d-flex align-items-center justify-content-center mb-3">
+                                <a href="javascript:void(0);" class="btn btn-light me-2" (click)="signInWithGoogle()">
+                                     <img src="assets/img/icons/google.svg" alt="img" class="me-2">
+                                             Google
+                                </a>
+                                 <!-- <a href="javascript:void(0);" class="btn btn-light"><img src="assets/img/icons/facebook.svg" alt="img" class="me-2">Facebook</a> -->
+                            </div>
+  
+                            <div class="fs-14 fw-normal d-flex align-items-center justify-content-center">
+                                Don't you have an account?<a [routerLink]="routes.register" class="link-2 ms-1"> Sign up</a>
+                            </div>
+  
+                            <!-- /Login -->
+  
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>

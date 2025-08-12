@@ -1,0 +1,48 @@
+<div class="settings-sidebar mb-lg-0 theiaStickySidebar">
+    <div>
+        <h6 class="mb-3">Main Menu</h6>
+        <ul class="mb-3 pb-1">
+            <li>
+                <a [routerLink]="routes.instructor_dashboard" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-grid-35 me-2"></i>Dashboard</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructorProfile" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="fa-solid fa-user me-2"></i>My Profile</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructorCourse" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-teacher5 me-2"></i>Courses</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.studentsList" [ngClass]="{'active':page==='students-list' }" class="d-inline-flex align-items-center" ><i class="isax isax-profile-2user5 me-2"></i>Students</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructorCertificate" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-note-215 me-2"></i>Certificates</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructorEarning" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-wallet-add5 me-2"></i>Earnings</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructor_payouts" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-coin-15 me-2"></i>Payout</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructorStatements" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-shopping-cart5 me-2"></i>Statements</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.instructor_tickets" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-ticket5 me-2"></i>Support Tickets</a>
+            </li>
+        </ul>
+        <hr>
+        <h6 class="mb-3">Account Settings</h6>
+        <ul>
+            <li>
+                <a [routerLink]="routes.instructorSettings" 
+                [ngClass]="{'active':last==='instructor-settings' || last==='instructor-change-password' || last==='instructor-plans' 
+                || last === 'instructor-social-profiles' || last === 'instructor-linked-accounts' || last === 'instructor-setting-notifications' || last === 'instructor-integrations' || last === 'instructor-setting-withdraw'
+                }" 
+                class="d-inline-flex align-items-center"><i class="isax isax-setting-25 me-2"></i>Settings</a>
+            </li>
+            <li>
+                <a [routerLink]="routes.home2" class="d-inline-flex align-items-center" routerLinkActive="active"><i class="isax isax-logout5 me-2"></i>Logout</a>
+            </li>
+        </ul>
+    </div>
+</div>

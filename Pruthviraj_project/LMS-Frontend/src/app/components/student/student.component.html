@@ -1,0 +1,56 @@
+<!-- Breadcrumb -->
+@if (last !== 'view') {
+  <div class="breadcrumb-bar text-center">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12 col-12">
+          <div class="breadcrumb-list">
+            <h2 class="breadcrumb-title">{{ last | titlecase }}</h2>
+            <nav aria-label="breadcrumb" class="page-breadcrumb">
+              <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a [routerLink] = "routes.home2">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ last | titlecase }}</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}
+<!-- /Breadcrumb -->
+<div class="content">
+  <div class="container">
+  <!-- profile box -->
+  <div class="profile-card overflow-hidden bg-blue-gradient2 mb-5 p-5">
+      <div class="profile-card-bg">
+          <img src="assets/img/bg/card-bg-01.png" class="profile-card-bg-1" alt="">
+      </div>
+          <div class="row align-items-center row-gap-3">
+              <div class="col-lg-6">
+                  <div class="d-flex align-items-center">
+                      <span class="avatar avatar-xxl avatar-rounded me-3 border border-white border-2 position-relative">
+                          <img src="assets/img/user/user-02.jpg" alt="">
+                          <span class="verify-tick"><i class="isax isax-verify5"></i></span>
+                      </span>
+                      <div>
+                          <h5 class="mb-1 text-white d-inline-flex align-items-center"><a [routerLink]="routes.studentsDetails">{{ currentUser?.fullName || 'Student User' }}</a><a [routerLink]="routes.instructorProfile" class="link-light fs-16 ms-2"><i class="isax isax-edit-2"></i></a></h5>
+                          <p class="text-light">{{ currentUser?.role || 'Student' }}</p>
+                      </div>
+                  </div>
+              </div>
+          </div>
+  </div>
+  <!-- profile box -->
+      <div class="row">
+          <!-- sidebar -->
+          <div class="col-lg-3 ">
+              <app-student-sidebar/>
+          </div>
+          <!-- sidebar -->
+          <div class="col-lg-9">
+              <router-outlet></router-outlet>
+          </div>
+      </div>
+  </div>
+</div>

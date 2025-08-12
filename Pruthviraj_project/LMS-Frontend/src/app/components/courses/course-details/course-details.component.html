@@ -1,0 +1,131 @@
+<!-- Course header section -->
+<div class="card bg-light" *ngIf="course">
+  <div class="card-body d-lg-flex align-items-center">
+    <div class="position-relative">
+      <img class="img-fluid rounded-2" 
+           [src]="course.media.thumbnailUrl" 
+           [alt]="course.basicInfo.title">
+    </div>
+    <div class="w-100 ps-lg-4">
+      <h3 class="mb-2">{{ course.basicInfo.title }}</h3>
+      <p class="fs-14 mb-3">{{ course.basicInfo.shortDescription }}</p>
+      <div class="d-flex align-items-center gap-2 gap-sm-3 gap-xl-4 flex-wrap my-3 my-sm-0">
+        <p class="fw-medium d-flex align-items-center mb-0">
+          <img class="me-2" src="./assets/img/icons/book.svg" alt="img">
+          {{ course.curriculum.length }} Sections
+        </p>
+        <p class="fw-medium d-flex align-items-center mb-0">
+          <img class="me-2" src="./assets/img/icons/timer-start.svg" alt="img">
+          {{ formatDuration(course.totalDuration) }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Course content sections -->
+<div class="row mt-4" *ngIf="course">
+  <div class="col-lg-8">
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="mb-3">Overview</h5>
+        <h6 class="mb-2">Course Description</h6>
+        <p [innerHTML]="course.basicInfo.description"></p>
+        
+        <h6 class="mb-2">What you'll learn</h6>
+        <ul class="custom-list mb-3">
+          <li class="list-item" *ngFor="let learning of course.basicInfo.learnings">
+            {{ learning }}
+          </li>
+        </ul>
+
+        <h6 class="mb-2">Requirements</h6>
+        <ul class="custom-list mb-0">
+          <li class="list-item" *ngFor="let requirement of course.basicInfo.requirements">
+            {{ requirement }}
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Curriculum -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between flex-wrap">
+          <h5 class="subs-title mb-2 mb-sm-3">Course Content</h5>
+          <h6 class="fs-16 fw-medium text-gray-7 mb-3">
+            {{ course.curriculum.length }} Sections 
+            <span class="text-secondary">{{ formatDuration(course.totalDuration) }}</span>
+          </h6>
+        </div>
+        
+        <div class="accordion" id="curriculumAccordion">
+          <div class="accordion-item" *ngFor="let section of course.curriculum; let i = index">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" 
+                      [attr.data-bs-target]="'#section' + i" 
+                      data-bs-toggle="collapse">
+                {{ section.title }}
+              </button>
+            </h2>
+            <div [id]="'section' + i" class="accordion-collapse collapse">
+              <div class="accordion-body p-0">
+                <ul>
+                  <li class="p-4 px-3 d-flex justify-content-between" 
+                      *ngFor="let lecture of section.lectures">
+                    <p class="mb-0">
+                      <img class="me-2" src="./assets/img/icons/play.svg" alt="img">
+                      {{ lecture.title }}
+                    </p>
+                    <div class="d-flex gap-xl-5 gap-3">
+                      <p class="mb-0">{{ formatDuration(lecture.duration) }}</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-lg-4">
+    <div class="course-sidebar-sec mt-0">
+      <div class="card mb-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="text-success fs-30" *ngIf="course.pricing.isFree">
+              FREE
+            </h2>
+            <h2 class="text-success fs-30" *ngIf="!course.pricing.isFree">
+              ${{ course.pricing.discountPrice || course.pricing.price }}
+            </h2>
+            <p class="fs-14 mb-0" *ngIf="course.pricing.hasDiscount">
+              <span class="text-decoration-line-through me-2">
+                ${{ course.pricing.price }}
+              </span>
+              {{ discountPercentage }}% off
+            </p>
+          </div>
+          <a [routerLink]="routes.cart" class="btn btn-primary w-100 mt-3 btn-enroll">
+            {{ course.pricing.isFree ? 'Enroll Now' : 'Purchase Course' }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loading state -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div>
+
+<!-- Error state -->
+<div *ngIf="error" class="alert alert-danger mt-3">
+  {{ error }}
+</div>

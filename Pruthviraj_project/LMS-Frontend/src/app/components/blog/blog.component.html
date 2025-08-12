@@ -1,0 +1,140 @@
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar text-center">
+  <div class="container">
+      <div class="row">
+          <div class="col-md-12 col-12">
+              <h2 class="breadcrumb-title mb-2">{{page | capitalizeWords}}</h2>
+              <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb justify-content-center mb-0">
+                      <li class="breadcrumb-item"><a [routerLink]="routes.home2">Home</a></li>
+                      <li class="breadcrumb-item active" aria-current="page">{{page | capitalizeWords}}</li>
+                  </ol>
+              </nav>
+          </div>
+      </div>
+  </div>
+</div>
+<!-- /Breadcrumb -->
+<router-outlet></router-outlet>
+
+
+<!-- Footer -->
+<!-- Footer -->
+<footer class="footer footer-two">
+	<!-- Footer Top -->
+	<div class="footer-top">
+	  <div class="container">
+		<div class="row">
+			<div class="col-lg-4 col-md-6 col-sm-6 col-12">
+				<div class="footer-widget footer-about">
+				  <div class="footer-logo">
+					<img src="assets/img/logo/logo.png" class="img-fluid" [style.width.px]="200" alt="Logo" />
+				  </div>
+				  <div class="footer-about-content">
+					<p>
+					  Learn Complexity offers free online courses in top fields like Web Development, Java, AWS, Data Science, Business Analysis and UI/UX Design. Expert-curated courses with certifications for practical, real-world learning.
+					</p>
+				  </div>
+				  <div class="social-icon">
+					<ul style="display: flex; gap: 10px; list-style: none; padding: 0; margin: 0;">
+					  <li>
+						<a href="https://www.linkedin.com/in/learncomplexity-com" target="_blank" rel="noopener">
+						  <i class="feather icon-linkedin"></i>
+						</a>
+					  </li>
+					  <li>
+						<a href="https://twitter.com/learncomplexity" target="_blank" rel="noopener">
+						  <i class="feather icon-twitter"></i>
+						</a>
+					  </li>
+					  <li>
+						<a href="https://www.instagram.com/learncomplexity_/" target="_blank" rel="noopener">
+						  <i class="feather icon-instagram"></i>
+						</a>
+					  </li>
+					  <li>
+						<a href="https://www.youtube.com/@learncomplexity" target="_blank" rel="noopener">
+						  <i class="feather icon-youtube"></i>
+						</a>
+					  </li>
+					</ul>
+				  </div>
+				</div>
+			  </div>
+  
+		  <!-- Middle Section (Pages Links) -->
+		  <div class="col-lg-4 col-md-6 col-sm-12 d-flex justify-content-center">
+			<div class="footer-widget text-center">
+			  <h4 class="footer-title mb-3">Quick Links</h4>
+			  <ul class="footer-menu list-unstyled">
+				<li class="mb-2"><a [routerLink]="routes.home2">Home</a></li>
+				<li class="mb-2"><a [routerLink]="routes.aboutUs">About Us</a></li>
+				<li class="mb-2"><a [routerLink]="">Courses</a></li>
+				<li class="mb-2"><a [routerLink]="routes.blog">Blog</a></li>
+				<li><a [routerLink]="routes.contactUs">Contact Us</a></li>
+			  </ul>
+			</div>
+		  </div>
+		  
+  
+		  <!-- Right Section (Address & Contact) -->
+		  <!-- Right Section (Address & Contact) -->
+<div class="col-lg-4 col-md-6 col-sm-6 col-12">
+	<div class="footer-widget footer-contact footer-contact-two">
+	  <h4 class="footer-title">Address</h4>
+	  <div class="footer-contact-widget">
+		<div class="footer-address">
+		  <h6>Location</h6>
+		  <p>
+			<a href="https://www.google.com/maps/search/?api=1&query=Pune%2C+Maharashtra" target="_blank" rel="noopener">
+			  Pune, Maharashtra
+			</a>
+		  </p>
+		</div>
+		
+		<h6>Email Address</h6>
+		<p>
+		  <a href="mailto:hr@learncomplexity.com">hr&#64;learncomplexity.com</a>
+		</p>
+		
+		<h6>Phone Number</h6>
+		<p class="mb-0">
+		  <a href="https://wa.me/919123456789" target="_blank" rel="noopener">
+			+91 91234-56789
+		  </a>
+		</p>
+	  </div>
+	</div>
+  </div>
+  
+		</div>
+	  </div>
+	</div>
+  
+	<!-- Footer Bottom -->
+	<div class="footer-bottom">
+	  <div class="container">
+		<div class="copyright">
+		  <div class="row">
+			<div class="col-md-6 col-sm-12">
+			  <div class="copyright-text">
+				<p class="mb-0">&copy; 2025 Learn Complexity. All rights reserved.</p>
+			  </div>
+			</div>								
+			<div class="col-md-6 col-sm-12">
+			  <div class="privacy-policy">
+				<ul>
+				  <li><a [routerLink]="routes.page_term_condition">Terms & Condition</a></li>
+				  <li><a [routerLink]="routes.page_privacy_policy">Privacy Policy</a></li>
+				  <li><a [routerLink]="routes.contactUs">Contact Us</a></li>
+				</ul>
+			  </div>
+			</div>
+		  </div>
+		</div>
+	  </div>
+	</div>
+  </footer>
+  <!-- /Footer -->
+  

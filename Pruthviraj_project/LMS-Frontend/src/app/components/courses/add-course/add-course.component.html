@@ -1,0 +1,748 @@
+<!-- Course add -->
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="add-course-item">
+                    <div class="wizard">
+                        <ul class="form-wizard-steps" id="progressbar2">
+                            <li class="progress-active" [ngClass]="{ 'progress-active': selectedFieldSet[0] === 0, 'progress-activated': selectedFieldSet[0] > 0 }">
+                                <div class="profile-step">
+                                    <span class="dot-active mb-2">
+                                        <span class="number">01</span>
+                                        <span class="tickmark"><i class="fa-solid fa-check"></i></span>
+                                    </span>
+                                    <div class="step-section">
+                                        <p>Course Information</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li [ngClass]="{ 'progress-active': selectedFieldSet[0] === 1, 'progress-activated': selectedFieldSet[0] > 1 }">
+                                <div class="profile-step">
+                                    <span class="dot-active mb-2">
+                                        <span class="number">02</span>
+                                        <span class="tickmark"><i class="fa-solid fa-check"></i></span>
+                                    </span>
+                                    <div class="step-section">
+                                        <p>Course Media</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li [ngClass]="{ 'progress-active': selectedFieldSet[0] === 2, 'progress-activated': selectedFieldSet[0] > 2 }">
+                                <div class="profile-step">
+                                    <span class="dot-active mb-2">
+                                        <span class="number">03</span>
+                                        <span class="tickmark"><i class="fa-solid fa-check"></i></span>
+                                    </span>
+                                    <div class="step-section">
+                                        <p>Curriculam</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li [ngClass]="{ 'progress-active': selectedFieldSet[0] === 3, 'progress-activated': selectedFieldSet[0] > 3 }">
+                                <div class="profile-step">
+                                    <span class="dot-active mb-2">
+                                        <span class="number">04</span>
+                                        <span class="tickmark"><i class="fa-solid fa-check"></i></span>
+                                    </span>
+                                    <div class="step-section">
+                                        <p>Additional information</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li [ngClass]="{ 'progress-active': selectedFieldSet[0] === 4, 'progress-activated': selectedFieldSet[0] > 4 }">
+                                <div class="profile-step">
+                                    <span class="dot-active mb-2">
+                                        <span class="number">05</span>
+                                        <span class="tickmark"><i class="fa-solid fa-check"></i></span>
+                                    </span>
+                                    <div class="step-section">
+                                        <p>Pricing</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="initialization-form-set">
+                        <!-- Basic Information Section -->
+                        <fieldset class="form-inner wizard-form-card" id="first" [ngStyle]="{'display':selectedFieldSet[0] === 0?'block':'none'}">
+                            <div class="title">
+                                <h5>Basic Information</h5>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="input-block">
+                                        <label class="form-label">Course Title<span class="text-danger ms-1">*</span></label>
+                                        <input type="text" class="form-control" 
+                                               [(ngModel)]="courseForm.title" name="title">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-block">
+                                        <label class="form-label">Course Category<span class="text-danger ms-1">*</span></label>
+                                        <mat-select class="custom-mat-select select" 
+                                                    [(ngModel)]="courseForm.category" name="category">
+                                            <mat-option value="Management">Management</mat-option>
+                                            <mat-option value="IT & Softwares">IT & Softwares</mat-option>
+                                            <mat-option value="Marketing">Marketing</mat-option>
+                                            <mat-option value="Finance">Finance</mat-option>
+                                            <mat-option value="Productivity">Productivity</mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="input-block">
+                                        <label class="form-label">Course Level<span class="text-danger ms-1">*</span></label>
+                                        <mat-select class="custom-mat-select select" 
+                                                    [(ngModel)]="courseForm.level" name="level">
+                                            <mat-option value="Beginner">Beginner</mat-option>
+                                            <mat-option value="Intermediate">Intermediate</mat-option>
+                                            <mat-option value="Advanced">Advanced</mat-option>
+                                            <mat-option value="Expert">Expert</mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="input-block">
+                                        <label class="form-label">Short Description<span class="text-danger ms-1">*</span></label>
+                                        <input type="text" class="form-control" 
+                                               [(ngModel)]="courseForm.shortDescription" name="shortDescription">
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="input-block">
+                                        <label class="form-label">Course Description<span class="text-danger ms-1">*</span></label>
+                                        <ngx-editor [editor]="editor" [(ngModel)]="courseForm.description" name="description">
+                                            <ngx-editor-menu [editor]="editor" [toolbar]="toolbar"></ngx-editor-menu>
+                                        </ngx-editor>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-light border p-4 rounded-3">
+                                        <h6 class="mb-2">What will students learn in your course?</h6>
+                                        <div *ngFor="let item of formData; let i = index; trackBy: trackByIndex" class="input-block">
+                                            <div class="d-flex align-items-center add-new-input">
+                                                <input type="text" class="form-control" 
+                                                       [(ngModel)]="courseForm.learnings[i]" 
+                                                       name="learning_{{i}}">
+                                                <a href="javascript:void(0);" class="link-trash" (click)="removeRow(i)">
+                                                    <i class="isax isax-trash"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-end">
+                                            <a href="javascript:void(0);" class="d-flex align-items-center add-new-topic" 
+                                               (click)="addNewRow()">
+                                                <i class="isax isax-add me-1"></i> Add New Item
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="bg-light border p-4 rounded-3">
+                                        <h6 class="mb-2">Requirements</h6>
+                                        <div *ngFor="let item of formData; let i = index" class="input-block">
+                                            <div class="d-flex align-items-center add-new-input">
+                                                <input type="text" class="form-control" 
+                                                       [(ngModel)]="courseForm.requirements[i]" 
+                                                       name="requirement_{{i}}">
+                                                <a href="javascript:void(0);" class="link-trash" (click)="removeRow(i)">
+                                                    <i class="isax isax-trash"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-end">
+                                            <a href="javascript:void(0);" class="d-flex align-items-center add-new-topic" 
+                                               (click)="addNewRow()">
+                                                <i class="isax isax-add me-1"></i> Add New Item
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check form-switch form-check-md mb-0 mt-3">
+                                        <input class="form-check-input form-checked-success" type="checkbox" 
+                                               [(ngModel)]="courseForm.featured" name="featured">
+                                        <label class="form-check-label" for="checkFeature">Check this for featured course</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <div class="add-form-btn widget-next-btn submit-btn d-flex justify-content-end mb-0">
+                                <div class="btn-left">
+                                    <a href="javascript:void(0);" (click)="selectedFieldSet[0] = 1" 
+                                       class="btn main-btn next_btns">Next <i class="isax isax-arrow-right-3 ms-1"></i></a>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="form-inner wizard-form-card" [ngStyle]="{'display':selectedFieldSet[0] === 1?'block':'none'}">
+                            <div class="title">
+                                <h5>Course Media</h5>
+                                <p>Intro Course overview provider type. (.mp4, YouTube, Vimeo etc.)</p>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="input-block">
+                                        <label class="form-label">Course Thumbnail<span class="text-danger ms-1">*</span></label>
+                                        <div class="custom-file-upload">
+                                            <label for="thumbnail-upload" class="upload-label">
+                                                <div class="upload-content text-center">
+                                                    <i class="isax isax-image5 text-secondary fs-24"></i>
+                                                    <p class="mt-2 mb-0">Upload Image</p>
+                                                    <small class="text-muted">JPEG, PNG, GIF, and WebP formats, up to 2 MB</small>
+                                                </div>
+                                                <input type="file" id="thumbnail-upload" class="form-control d-none" 
+                                                       (change)="onThumbnailSelect($event)" accept="image/*">
+                                            </label>
+                                            <div class="upload-img-preview mt-3" *ngIf="thumbnailPreview">
+                                                <img [src]="thumbnailPreview" class="img-fluid rounded" alt="Thumbnail Preview">
+                                                <button class="btn btn-danger btn-sm preview-remove" 
+                                                        (click)="removeThumbnail()">
+                                                    <i class="isax isax-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="input-block">
+                                        <label class="form-label">Course Video<span class="text-danger ms-1">*</span></label>
+                                        <div class="custom-file-upload">
+                                            <label for="video-upload" class="upload-label">
+                                                <div class="upload-video-section d-flex align-items-center justify-content-center p-4 border rounded">
+                                                    <div class="upload-content text-center">
+                                                        <i class="isax isax-video text-secondary fs-24"></i>
+                                                        <p class="mt-2 mb-0">Upload a video file</p>
+                                                        <small class="text-muted">MP4, MOV, AVI up to 500 MB</small>
+                                                    </div>
+                                                </div>
+                                                <input type="file" id="video-upload" class="form-control d-none" 
+                                                       (change)="onVideoSelect($event)" accept="video/*">
+                                            </label>
+                                            <div class="video-preview mt-3" *ngIf="videoPreview">
+                                                <video class="img-fluid rounded" controls>
+                                                    <source [src]="videoPreview" type="video/mp4">
+                                                    Your browser does not support the video tag.
+                                                </video>
+                                                <button class="btn btn-danger btn-sm preview-remove" 
+                                                        (click)="removeVideo()">
+                                                    <i class="isax isax-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Navigation Buttons -->
+                            <div class="add-form-btn widget-next-btn submit-btn mt-4">
+                                <div class="btn-left">
+                                    <a href="javascript:void(0);" class="btn btn-light main-btn prev_btns d-flex align-items-center" 
+                                       (click)="selectedFieldSet[0] = 0">
+                                        <i class="isax isax-arrow-left-2 me-1"></i>Prev
+                                    </a>
+                                </div>
+                                <div class="btn-left">
+                                    <a href="javascript:void(0);" class="btn btn-secondary main-btn next_btns d-flex align-items-center" 
+                                       (click)="selectedFieldSet[0] = 2">
+                                        Next <i class="isax isax-arrow-right-3 ms-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </fieldset>
+                                    <fieldset class="form-inner wizard-form-card" [ngStyle]="{'display':selectedFieldSet[0] === 2?'block':'none'}">
+                                        <div class="title">
+                                            <div class="row align-items-center row-gap-2">
+                                                <div class="col-md-6">
+                                                    <h5 class="mb-0">Curriculum</h5>
+                                                </div>
+                                                <div class="col-md-6 text-md-end">
+                                                    <a href="javascript:void(0);" class="btn add-edit-btn d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add-topic"><i class="isax isax-add-circle5 me-1"></i> Add New Topic</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            <div class="accordions-items-seperate" id="accordionSpacingExample">
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header" id="headingSpacingOne">
+                                                        <a href="javascript:void(0);" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#SpacingOne" aria-expanded="false" aria-controls="SpacingOne">
+                                                            <span class="d-flex align-items-center mb-0"><i class="isax isax-menu-15 me-2"></i>Introduction of Digital Marketing</span>
+                                                        </a>
+                                                    </h2>
+                                                    <div id="SpacingOne" class="accordion-collapse collapse show" aria-labelledby="headingSpacingOne" data-bs-parent="#accordionSpacingExample">
+                                                        <div class="accordion-body">
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Describe SEO Engine</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Know about all marketing</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between">
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="btn add-edit-btn d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add-lesson"><i class="isax isax-add-circle5 me-2"></i>Add Lesson</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header" id="headingSpacingTwo">
+                                                        <a href="javascript:void(0);" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#SpacingTwo" aria-expanded="false" aria-controls="SpacingTwo">
+                                                                <span class="d-flex align-items-center mb-0">
+                                                                    <i class="isax isax-menu-15 me-2"></i>
+                                                                    Installing Development Software
+                                                                </span>
+                                                        </a>
+                                                    </h2>
+                                                    <div id="SpacingTwo" class="accordion-collapse collapse" aria-labelledby="headingSpacingTwo" data-bs-parent="#accordionSpacingExample">
+                                                        <div class="accordion-body">
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Describe SEO Engine</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Know about all marketing</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between">
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="btn btn-primary d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add-lesson"><i class="isax isax-add-circle5 me-2"></i>Add Lesson</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header" id="headingSpacingThree">
+                                                        <a href="javascript:void(0);" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#SpacingThree" aria-expanded="false" aria-controls="SpacingThree">
+                                                            <span class="d-flex align-items-center mb-0">
+                                                                <i class="isax isax-menu-15 me-2"></i>
+                                                                Hello World Project from GitHub
+                                                            </span>
+                                                        </a>
+                                                    </h2>
+                                                    <div id="SpacingThree" class="accordion-collapse collapse" aria-labelledby="headingSpacingThree" data-bs-parent="#accordionSpacingExample">
+                                                        <div class="accordion-body">
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Describe SEO Engine</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Know about all marketing</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between">
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="btn btn-primary d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#add-lesson"><i class="isax isax-add-circle5 me-2"></i>Add Lesson</a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="add-form-btn widget-next-btn submit-btn">
+                                            <div class="btn-left">
+                                                <a href="javascript:void(0);" class="btn btn-light main-btn prev_btns" (click)="selectedFieldSet[0] = 1"><i class="isax isax-arrow-left-2 me-1"></i>Prev</a>
+                                            </div>
+                                            <div class="btn-left">
+                                                <a href="javascript:void(0);" class="btn btn-secondary main-btn next_btns" (click)="selectedFieldSet[0] = 3">Next <i class="isax isax-arrow-right-3 ms-1"></i></a>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset class="form-inner wizard-form-card" [ngStyle]="{'display':selectedFieldSet[0] === 3?'block':'none'}">
+                                        <div class="title">
+                                            <div class="row align-items-center row-gap-3">
+                                                <div class="col-md-9">
+                                                    <h5 class="mb-0">FAQ’s</h5>
+                                                </div>
+                                                <div class="col-md-3 text-end">
+                                                    <a href="javascript:void(0);" class="btn add-edit-btn d-inline-flex align-items-center" 
+                                                       data-bs-toggle="modal" data-bs-target="#add-faq">
+                                                        <i class="isax isax-add-circle5 me-1"></i> Add New
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pb-3 border-bottom mb-3">
+                                            <div class="accordions-items-seperate" id="accordionSpacingExample1">
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header" id="headingSpacingFour">
+                                                        <a href="javascript:void(0);" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#Spacingthree" aria-expanded="false" aria-controls="Spacingthree">
+                                                            <span class="d-flex align-items-center text-gray-9 mb-0">
+                                                                <i class="isax isax-menu-15 me-2"></i>
+                                                                Hello World Project from GitHub
+                                                            </span>
+                                                        </a>
+                                                    </h2>
+                                                    <div id="Spacingthree" class="accordion-collapse collapse" aria-labelledby="headingSpacingFour" data-bs-parent="#accordionSpacingExample1">
+                                                        <div class="accordion-body">
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Describe SEO Engine</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Know about all marketing</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="accordion-item">
+                                                    <h2 class="accordion-header" id="headingSpacingFive">
+                                                        <a href="javascript:void(0);" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#Spacingone" aria-expanded="false" aria-controls="Spacingone">
+                                                            <span class="d-flex align-items-center text-gray-9">
+                                                                <i class="isax isax-menu-15 me-2"></i>
+                                                                New Update
+                                                            </span>
+                                                        </a>
+                                                    </h2>
+                                                    <div id="Spacingone" class="accordion-collapse collapse" aria-labelledby="headingSpacingFive" data-bs-parent="#accordionSpacingExample">
+                                                        <div class="accordion-body">
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Describe SEO Engine</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                            <div class="d-flex align-items-center justify-content-between bg-white p-2 border rounded-3 mb-3">
+                                                                <div class="d-flex align-items-center">
+                                                                    <span><i class="isax isax-play-circle5 text-success fs-24 me-1"></i></span>
+                                                                    <p class="fw-medium text-gray-5 mb-0">Know about all marketing</p>
+                                                                </div>
+                                                                <div class="d-flex align-items-center">
+                                                                    <a href="javascript:void(0);" class="edit-btn1"><i class="isax isax-edit-25 fs-16"></i></a>
+                                                                    <a href="javascript:void(0);" class="delete-btn1"><i class="isax isax-trash fs-16"></i></a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="pb-3 border-bottom mb-3">
+                                            <div class="input-block mb-0">
+                                                <label class="form-label">Tags</label>
+                                                <tag-input [(ngModel)]="courseForm.tags" class="form-control custom-tag" 
+                                                           [placeholder]="'Add new'" [ngModelOptions]="{standalone: true}"></tag-input>
+                                                <span class="fs-13 text-gray-6 mt-1 d-block">Maximum of 14 keywords. Keywords should all be in lowercase. e.g. javascript, react, marketing</span>
+                                            </div>
+                                        </div>
+                                        <div class="input-block">
+                                            <label class="form-label">Message to a reviewer</label>
+                                            <textarea class="form-control" [(ngModel)]="courseForm.messageToReviewer" name="messageToReviewer"></textarea>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <div class="form-check form-check-md d-flex align-items-center">
+                                                <input class="form-check-input" type="checkbox" 
+                                                       [(ngModel)]="courseForm.contentRightsConfirmed" name="contentRightsConfirmed">
+                                                <label class="form-check-label ms-2">
+                                                    Any images, sounds, or other assets that are not my own work...
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <!-- Navigation Buttons -->
+                                        <div class="add-form-btn widget-next-btn submit-btn">
+                                            <div class="btn-left">
+                                                <a href="javascript:void(0);" class="btn btn-light main-btn prev_btns" 
+                                                   (click)="selectedFieldSet[0] = 2">
+                                                    <i class="isax isax-arrow-left-2 me-1"></i>Prev
+                                                </a>
+                                            </div>
+                                            <div class="btn-left">
+                                                <a href="javascript:void(0);" class="btn btn-secondary main-btn next_btns" 
+                                                   (click)="selectedFieldSet[0] = 4">
+                                                    Next <i class="isax isax-arrow-right-3 ms-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+            
+                                    <!-- Pricing Section -->
+                                    <fieldset class="form-inner wizard-form-card" [ngStyle]="{'display':selectedFieldSet[0] === 4?'block':'none'}">
+                                        <div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <div class="form-check form-check-md d-flex align-items-center">
+                                                    <input class="form-check-input" type="checkbox" 
+                                                           [(ngModel)]="courseForm.pricing.isFree" name="pricing.isFree">
+                                                    <label class="form-check-label ms-2">
+                                                        Check if this is a free course
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="input-block mb-2">
+                                                <label class="form-label">Course Price ($)</label>
+                                                <input type="number" class="form-control" 
+                                                       [(ngModel)]="courseForm.pricing.price" name="pricing.price">
+                                            </div>
+                                            <div class="d-flex align-items-center mb-3">
+                                                <div class="form-check form-check-md d-flex align-items-center">
+                                                    <input class="form-check-input" type="checkbox" 
+                                                           [(ngModel)]="courseForm.pricing.hasDiscount" name="pricing.hasDiscount">
+                                                    <label class="form-check-label ms-2">
+                                                        Check if this course has discount
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="input-block">
+                                                <label class="form-label">Discount Price ($)</label>
+                                                <input type="number" class="form-control mb-1" 
+                                                       [(ngModel)]="courseForm.pricing.discountPrice" name="pricing.discountPrice">
+                                                <span>This course has 0% Discount</span>
+                                            </div>
+                                            <div class="mb-4">
+                                                <label class="form-label mb-1">Expiry Period</label>
+                                                <div class="d-flex align-items-center ">
+                                                    <div class="form-check me-3">
+                                                        <input class="form-check-input" type="radio" 
+                                                               [(ngModel)]="courseForm.pricing.expiryType" 
+                                                               name="expiryType" value="lifetime" id="flexRadioDefault2">
+                                                        <label class="form-check-label" for="flexRadioDefault2">
+                                                            Lifetime
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check me-3">
+                                                        <input class="form-check-input" type="radio" 
+                                                               [(ngModel)]="courseForm.pricing.expiryType" 
+                                                               name="expiryType" value="limited" id="flexRadioDefault3">
+                                                        <label class="form-check-label" for="flexRadioDefault3">
+                                                            Limited Time
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="input-block" *ngIf="courseForm.pricing.expiryType === 'limited'">
+                                                <label class="form-label">Number of month</label>
+                                                <input type="number" class="form-control mb-1" 
+                                                       [(ngModel)]="courseForm.pricing.expiryMonths" name="expiryMonths">
+                                                <span>After purchase, students can access the course until your selected time.</span>
+                                            </div>
+                                        </div>
+                                        <!-- Navigation and Submit Buttons -->
+                                        <div class="add-form-btn widget-next-btn submit-btn">
+                                            <div class="btn-left">
+                                                <a href="javascript:void(0);" class="btn btn-light main-btn prev_btns" 
+                                                   (click)="selectedFieldSet[0] = 3">
+                                                    <i class="isax isax-arrow-left-2 me-1"></i>Prev
+                                                </a>
+                                            </div>
+                                            <div class="btn-left">
+                                                <a href="javascript:void(0);"
+                                                   class="btn btn-secondary main-btn next_btns"
+                                                   [class.disabled]="isSubmitting"
+                                                   [style.pointer-events]="isSubmitting ? 'none' : 'auto'"
+                                                   data-bs-toggle="modal"
+                                                   data-bs-target="#success"
+                                                   (click)="submitCourse()">
+                                                  Submit Course
+                                                </a>
+                                              </div>
+                                              
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <!-- /Course watch -->
+
+        <!-- Add topic -->
+        <div class="modal fade" id="add-topic">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5>Topic Name</h5>
+                        <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="isax isax-close-circle5"></i>
+                        </button>
+                    </div>
+                    <form>
+                        <div class="modal-body">
+                            <div class="input-block">
+                                <label class="form-label">Add Name<span class="text-danger ms-1">*</span></label>
+                                <input type="text" class="form-control">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn me-2 btn-light" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-secondary" data-bs-dismiss="modal">Add New</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- /Add topic -->
+
+        <!-- Add lesson -->
+        <div class="modal fade" id="add-lesson">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5>New Lesson</h5>
+                        <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="isax isax-close-circle5"></i>
+                        </button>
+                    </div>
+                    <form>
+                        <div class="modal-body">
+                            <div class="input-block mb-4">
+                                <label class="form-label">Add Lesson<span class="text-danger ms-1">*</span></label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="input-block mb-4">
+                                <label class="form-label">Video link<span class="text-danger ms-1">*</span></label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="input-block mb-4">
+                                <label class="form-label">Course Description</label>
+                                <textarea class="form-control"></textarea>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="form-check me-3">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault4" checked>
+                                    <label class="form-check-label" for="flexRadioDefault4">
+                                      free
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault5">
+                                    <label class="form-check-label" for="flexRadioDefault5">
+                                      Premium
+                                    </label>
+                                  </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn me-2 btn-light" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-secondary" data-bs-dismiss="modal">Add New</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- /Add lesson -->
+
+        <!-- Add Faq -->
+        <div class="modal fade" id="add-faq">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5>New FAQ</h5>
+                        <button type="button" class="btn-close custom-btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <i class="isax isax-close-circle5"></i>
+                        </button>
+                    </div>
+                    <form>
+                        <div class="modal-body">
+                            <div class="input-block mb-4">
+                                <label class="form-label">Question<span class="text-danger ms-1">*</span></label>
+                                <input type="text" class="form-control">
+                            </div>
+                            <div class="input-block mb-4">
+                                <label class="form-label">Answer<span class="text-danger ms-1">*</span></label>
+                                <textarea class="form-control"></textarea>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <div class="form-check me-3">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault6" checked>
+                                    <label class="form-check-label" for="flexRadioDefault6">
+                                        Enable
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="flexRadioDefault" id="flexRadioDefault7">
+                                    <label class="form-check-label" for="flexRadioDefault7">
+                                        Disable
+                                    </label>
+                                  </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn me-2 btn-light" data-bs-dismiss="modal">Cancel</button>
+                            <button type="submit" class="btn btn-secondary" data-bs-dismiss="modal">Add New</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- /Add Faq -->
+
+        <!-- success -->
+        <div class="modal fade modal-default" id="success">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-body p-4">
+                        <div class="text-center">
+                            <div class="text-success h1 mb-2">
+                                <i class="isax isax-tick-circle5"></i>
+                            </div>
+                            <h5 class="mb-2">Congratulations! Course Submitted</h5>
+                            <p class="mb-3">You’ve successfully Submitted the Course & its under the review, Once the course is reviewed by the reviewer it will go live.</p>
+                            <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
+                                <a [routerLink]="routes.instructor_dashboard" 
+                                   class="btn btn-secondary" 
+                                   data-bs-dismiss="modal"> <!-- Add data-bs-dismiss here -->
+                                  <i class="isax isax-arrow-left-2 me-1"></i>Back to Dashboard
+                                </a>
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /success -->

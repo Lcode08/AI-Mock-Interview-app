@@ -1,0 +1,182 @@
+<div class="main-wrapper">
+    <div class="login-content">
+        <div class="row">
+            <!-- Login Banner -->
+            <div class="col-md-6 login-bg d-none d-lg-flex">
+                <div class="login-carousel">
+                  <ngx-slick-carousel [config]="authSlider">
+                    @for (slide of welcomeLogin; track slide) {
+                      <div ngxSlickItem>
+                        <div class="login-carousel-section mb-3">
+                            <div class="login-banner">
+                                <img [src]="slide.img" class="img-fluid" alt="Logo">
+                            </div>
+                            <div class="mentor-course text-center">
+                                <h3 class="mb-2">{{slide.content1}} <br>{{slide.content2}}<span class="text-secondary"></span></h3>
+                                <p>{{slide.paragraph}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                  </ngx-slick-carousel>
+                    
+                    
+                </div>
+            </div>
+            <!-- /Login Banner -->
+  
+            <div class="col-md-6 login-wrap-bg">
+                <!-- Login -->
+                <div class="login-wrapper">
+                    <div class="loginbox">
+                        <div class="w-100">
+                            <div class="d-flex align-items-center justify-content-between login-header">
+                                <img src="assets/img/logo/newlogo.png" class="img-fluid" [style.width.px]="200" alt="Logo">
+                            </div>
+                            <h1 class="fs-32 fw-bold topic">Sign up</h1>
+                            <form (ngSubmit)="onRegister()" class="mb-3 pb-3">
+                                <div class="mb-3 position-relative">
+                                    <label class="form-label">Full Name<span class="text-danger ms-1">*</span></label>
+                                    <div class="position-relative">
+                                        <input type="text" class="form-control" placeholder="Enter your Full Name"
+                [(ngModel)]="registerFormCustom.fullName" name="fullName" #fullName="ngModel" required />
+                                        <span><i class="isax isax-user input-icon text-gray-7 fs-14"></i></span>
+                                        <div *ngIf="fullName.invalid && (fullName.dirty || fullName.touched)">
+                                            <div *ngIf="fullName.errors?.['required']">
+                                              Full name is required
+                                            </div>
+                                          </div>
+                                    </div>
+                                </div>
+                                <div class="mb-3 position-relative">
+                                    <label class="form-label">Email<span class="text-danger ms-1">*</span></label>
+                                    <div class="position-relative">
+                                        <input type="email" class="form-control" placeholder="Enter your email address"
+                                        [(ngModel)]="registerFormCustom.email" name="email" #email="ngModel" required />
+                                      <div *ngIf="email.invalid && (email.dirty || email.touched)">
+                                        <div *ngIf="email.errors?.['required']">
+                                          Email is required
+                                        </div>
+                                        <div *ngIf="!isEmailValid() && email.dirty">
+                                          Valid email is required
+                                        </div>
+                                      </div>
+                                        <span><i class="isax isax-sms input-icon text-gray-7 fs-14"></i></span>
+                                    </div>
+                                </div>
+                                <div class="mb-3 position-relative">
+                                    <label class="form-label">New Password <span class="text-danger"> *</span></label>
+                                    <div id="passwordInput" class="pass-group">
+                                        <div class="pass-group mb-3">
+                                            <input [type]="password[0] ? 'text' : 'password'"
+                                                id="password"
+                                                 class="pass-input form-control form-control-lg"
+                                                  (input)="checkPasswordStrength($event)"
+                                                  [(ngModel)]="registerFormCustom.password" 
+                                                 name="password"
+                                                />
+                                        <span class="isax toggle-password fs-14"
+                                            [ngClass]="password[0] ? 'isax-eye' : 'isax-eye-slash'"
+                                            (click)="togglePassword(0)"
+                                            (keydown.enter)="togglePassword(0)"
+                                            tabindex="0"
+                                            ></span>
+                                        </div>
+                                        <div id="passwordStrength" class="strength-meter password-strength" [ngClass]="{'poor-active':strengthLevel === 'poor','avg-active':strengthLevel === 'weak','strong-active':strengthLevel === 'strong','heavy-active':strengthLevel === 'heavy'}" >
+                                          <span id="poor" [ngClass]="{'active': strengthLevel === 'poor'||strengthLevel === 'weak'||strengthLevel === 'strong'||strengthLevel === 'heavy'}"></span>
+                                          <span id="weak" [ngClass]="{'active': strengthLevel === 'weak'||strengthLevel === 'strong'||strengthLevel === 'heavy'}"></span>
+                                          <span id="strong" [ngClass]="{'active': strengthLevel === 'strong'||strengthLevel === 'heavy'}"></span>
+                                          <span id="heavy" [ngClass]="{'active': strengthLevel === 'heavy'}"></span>
+                                        </div>
+                                       
+                                      </div>
+                                      <!-- <div id="passwordInfo" class="mt-2">
+                                        <span *ngIf="strengthLevel === 'poor'" class="d-flex align-items-center text-danger fs-15 fw-semibold">
+                                          <img src="assets/img/icon/angry.svg" class="me-2">Weak. Must contain at least 8 characters
+                                        </span>
+                                        <span *ngIf="strengthLevel === ('poor'&&'weak')" class="d-flex align-items-center text-warning fs-15 fw-semibold">
+                                          <img src="assets/img/icon/anguish.svg" class="me-2">Average. Must contain at least 1 letter or number
+                                        </span>
+                                        <span *ngIf="strengthLevel === ('poor'&&'weak'&&'strong')" class="d-flex align-items-center text-blueL fs-15 fw-semibold">
+                                          <img src="assets/img/icon/smile.svg" class="me-2">Almost. Must contain special symbol
+                                        </span>
+                                        <span *ngIf="strengthLevel === ('poor'&&'weak'&&'strong'&&'heavy')" class="d-flex align-items-center text-success fs-15 fw-semibold">
+                                          <img src="assets/img/icon/smile.svg" class="me-2">Awesome! You have a secure password.
+                                        </span>
+                                      </div> -->
+                                </div>
+                                <div class="mb-3 position-relative">
+                                    <label class="form-label">Confirm Password <span class="text-danger"> *</span></label>
+                                    <div class="position-relative" id="passwordInput">
+                                        <input 
+                                             [type]="password[1] ? 'text' : 'password'" 
+                                             class="pass-inputs form-control form-control-lg"
+                                             [(ngModel)]="registerFormCustom.confirmPassword" 
+                                             name="confirmPassword" 
+                                        >
+                                        <span tabindex="0" (click)="togglePassword(1)" (keydown.enter)="togglePassword(1)" class="isax toggle-passwords fs-14" [ngClass]="password[1] ? 'isax-eye' : 'isax-eye-slash'"></span>
+                                    </div>
+                                </div>
+                                <div class="mb-3 position-relative">
+                                    <label class="form-label">I want to register as <span class="text-danger"> *</span></label>
+                                    <div class="d-flex gap-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="role" id="studentRole" 
+                                                   value="student" [(ngModel)]="registerFormCustom.role">
+                                            <label class="form-check-label" for="studentRole">
+                                                <i class="isax isax-user me-2"></i>Student
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="role" id="instructorRole" 
+                                                   value="instructor" [(ngModel)]="registerFormCustom.role">
+                                            <label class="form-check-label" for="instructorRole">
+                                                <i class="isax isax-teacher me-2"></i>Instructor
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between mb-4">
+                                    <div class="remember-me d-flex align-items-center">
+                                        <input 
+                                        class="form-check-input" 
+                                        type="checkbox" 
+                                        [(ngModel)]="registerFormCustom.agreeTerms"
+                                        name="agreeTerms"
+                                        id="flexCheckDefault"
+                                      >
+                                            <label class="form-check-label mb-0 d-inline-flex remember-me fs-14" for="flexCheckDefault">
+                                                I agree with <a href="terms-of-service.html" class="link-2 mx-2">Terms of Service</a> and <a href="privacy-policy.html" class="link-2 mx-2">Privacy Policy</a> 
+                                            </label>
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button class="btn btn-primary btn-start" type="submit"
+                                      [disabled]="isLoading || !registerFormIsValid()">
+                                      {{isLoading ? 'Creating Account...' : 'Create Account'}}
+                                    </button>
+                                  </div>
+                            </form>
+
+                            <div class="d-flex align-items-center justify-content-center or fs-14 mb-3">
+                                Or
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-center mb-3">
+                                <a href="javascript:void(0);" class="btn btn-light me-2" (click)="signInWithGoogle()"><img src="assets/img/icons/google.svg" alt="img" class="me-2">Google</a>
+                                <a href="javascript:void(0);" class="btn btn-light"><img src="assets/img/icons/facebook.svg" alt="img" class="me-2">Facebook</a>
+                            </div>
+
+                            <div class="fs-14 fw-normal d-flex align-items-center justify-content-center">
+                                Already you have an account?<a [routerLink]="routes.login" class="link-2 ms-1"> Login</a>
+                            </div>
+
+                            <!-- /Login -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>

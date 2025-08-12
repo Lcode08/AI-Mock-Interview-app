@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Authentication</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .success { color: green; }
+        .error { color: red; }
+        button { margin: 5px; padding: 10px; }
+        input { margin: 5px; padding: 8px; width: 200px; }
+        .result { margin: 10px 0; padding: 10px; background: #f5f5f5; }
+    </style>
+</head>
+<body>
+    <h1>LMS Authentication Test</h1>
+    
+    <div class="test-section">
+        <h2>1. Test Login</h2>
+        <input type="email" id="loginEmail" placeholder="Email" value="instructor@example.com">
+        <input type="password" id="loginPassword" placeholder="Password" value="password123">
+        <button onclick="testLogin()">Login</button>
+        <div id="loginResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Test Registration</h2>
+        <input type="text" id="regName" placeholder="Full Name" value="Test User">
+        <input type="email" id="regEmail" placeholder="Email" value="testuser@example.com">
+        <input type="password" id="regPassword" placeholder="Password" value="password123">
+        <select id="regRole">
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+        </select>
+        <button onclick="testRegister()">Register</button>
+        <div id="registerResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Test Instructor Dashboard</h2>
+        <button onclick="testInstructorDashboard()">Get Dashboard Stats</button>
+        <div id="dashboardResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Test Google Login</h2>
+        <div id="g_id_onload"
+             data-client_id="359637331140-n3aiidmmm43k00t4ug26chr3ons9nbbb.apps.googleusercontent.com"
+             data-callback="handleCredentialResponse">
+        </div>
+        <div class="g_id_signin" data-type="standard"></div>
+        <div id="googleResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>5. Test Students List</h2>
+        <button onclick="testStudentsList()">Get Students</button>
+        <div id="studentsResult" class="result"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        let authToken = '';
+
+        async function testLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const resultDiv = document.getElementById('loginResult');
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email,
+                        password,
+                        role: email.includes('instructor') ? 'instructor' : 'student'
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    authToken = data.token;
+                    resultDiv.innerHTML = `<span class="success">✅ Login successful!</span><br>
+                        Role: ${data.user.role}<br>
+                        Name: ${data.user.fullName}<br>
+                        Token: ${data.token.substring(0, 20)}...`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ Login failed: ${data.message}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testRegister() {
+            const fullName = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('regRole').value;
+            const resultDiv = document.getElementById('registerResult');
+
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        password,
+                        role
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.innerHTML = `<span class="success">✅ Registration successful!</span><br>
+                        User: ${data.user.fullName}<br>
+                        Role: ${data.user.role}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ Registration failed: ${data.message}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testInstructorDashboard() {
+            const resultDiv = document.getElementById('dashboardResult');
+
+            if (!authToken) {
+                resultDiv.innerHTML = '<span class="error">❌ Please login first</span>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/instructor/dashboard-stats`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    const stats = data.data.stats;
+                    resultDiv.innerHTML = `<span class="success">✅ Dashboard data loaded!</span><br>
+                        Total Courses: ${stats.totalCourses}<br>
+                        Active Courses: ${stats.activeCourses}<br>
+                        Total Students: ${stats.totalStudents}<br>
+                        Total Earnings: $${stats.totalEarnings}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ Failed: ${data.message}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function testStudentsList() {
+            const resultDiv = document.getElementById('studentsResult');
+
+            if (!authToken) {
+                resultDiv.innerHTML = '<span class="error">❌ Please login first</span>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/instructor/students`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    const students = data.data.students;
+                    let studentsHtml = `<span class="success">✅ Students loaded! (${students.length} total)</span><br>`;
+                    students.forEach(student => {
+                        studentsHtml += `• ${student.studentName} - ${student.progress} progress<br>`;
+                    });
+                    resultDiv.innerHTML = studentsHtml;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ Failed: ${data.message}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        async function handleCredentialResponse(response) {
+            const resultDiv = document.getElementById('googleResult');
+            
+            try {
+                const apiResponse = await fetch(`${API_URL}/auth/google-login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        credential: response.credential
+                    })
+                });
+
+                const data = await apiResponse.json();
+                
+                if (data.success) {
+                    authToken = data.token;
+                    resultDiv.innerHTML = `<span class="success">✅ Google login successful!</span><br>
+                        Name: ${data.user.fullName}<br>
+                        Email: ${data.user.email}<br>
+                        Role: ${data.user.role}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ Google login failed: ${data.message}</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
